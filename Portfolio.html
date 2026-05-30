@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Gabriel Montecillo Tolentino</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf9;
+      --surface: #f3f2f0;
+      --border: #e0ddd8;
+      --accent: #2a2a2a;
+      --accent-soft: #6b6b6b;
+      --text: #1a1a1a;
+      --muted: #888580;
+      --sans: 'Inter', system-ui, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; }
+
+    /* --- ayout --- */
+    .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+    hr { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+    /* --- Navigation Bar --- */
+    .top-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250,250,249,0.92); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+    }
+    .top-nav-inner {
+      max-width: 860px; margin: 0 auto;
+      height: 56px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--text); text-decoration: none; }
+
+    /* --- Section --- */
+    .section-nav {
+      position: sticky; top: 56px; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-nav ul {
+      max-width: 860px; margin: 0 auto; padding: 0 32px;
+      display: flex; list-style: none; gap: 0;
+    }
+    .section-nav a {
+      display: block; padding: 12px 18px;
+      font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .section-nav a:hover, .section-nav a.active { color: var(--text); border-bottom-color: var(--text); }
+
+    /* --- HERO --- */
+    #hero { padding: 80px 0 72px; }
+    .hero-name {
+      font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 400; line-height: 1.1; margin-bottom: 12px;
+    }
+    .hero-name em { font-style: italic; color: var(--muted); }
+    .hero-title { font-size: 1rem; color: var(--muted); margin-bottom: 20px; }
+    .hero-desc { font-size: 0.95rem; color: var(--accent-soft); max-width: 480px; margin-bottom: 32px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase;
+      text-decoration: none; padding: 10px 24px;
+      border: 1px solid var(--text); color: var(--text);
+      background: transparent; transition: background 0.2s, color 0.2s;
+    }
+    .btn:hover { background: var(--text); color: var(--bg); }
+    .btn-ghost { border-color: var(--border); color: var(--muted); }
+    .btn-ghost:hover { background: var(--surface); color: var(--text); }
+
+    /* --- Sections --- */
+    section { padding: 72px 0; }
+    .section-label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .section-title { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 400; margin-bottom: 40px; }
+    .section-title em { font-style: italic; }
+
+    /* --- About me --- */
+    #about .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .about-text p { font-size: 0.95rem; color: var(--accent-soft); margin-bottom: 16px; }
+    .about-text p strong { color: var(--text); font-weight: 500; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 32px; }
+    .stat { background: var(--bg); padding: 20px; }
+    .stat-num { font-family: var(--serif); font-size: 2rem; color: var(--text); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .about-photo { width: 100%; aspect-ratio: 3/4; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* --- Projects --- */
+    #projects { background: var(--surface); }
+    .accordion { border: 1px solid var(--border); }
+    .accordion-item { border-bottom: 1px solid var(--border); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      width: 100%; background: var(--bg); border: none; cursor: pointer;
+      padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      text-align: left; transition: background 0.15s;
+    }
+    .accordion-trigger:hover { background: var(--surface); }
+    .accordion-trigger.open { background: var(--surface); }
+    .accordion-left { display: flex; align-items: center; gap: 16px; }
+    .accordion-title { font-size: 0.95rem; font-weight: 500; color: var(--text); }
+    .accordion-count { font-size: 0.72rem; letter-spacing: 0.08em; color: var(--muted); }
+    .accordion-chevron { font-size: 0.7rem; color: var(--muted); transition: transform 0.2s; flex-shrink: 0; }
+    .accordion-trigger.open .accordion-chevron { transform: rotate(180deg); }
+    .accordion-body {
+      display: none; background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .accordion-body.open { display: block; }
+    .accordion-desc { font-size: 0.85rem; color: var(--muted); padding: 14px 24px 0; }
+    .accordion-projects { list-style: none; padding: 10px 0 6px; }
+    .accordion-project {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 11px 24px; border-top: 1px solid var(--border); font-size: 0.88rem;
+      text-decoration: none; color: var(--text); transition: background 0.15s;
+    }
+    .accordion-project:first-child { border-top: none; }
+    .accordion-project:hover { background: var(--surface); }
+    .proj-name { font-weight: 400; }
+    .proj-tags { display: flex; gap: 6px; flex-shrink: 0; }
+    .proj-tag { font-size: 0.65rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--border); padding: 2px 7px; }
+    .accordion-footer { padding: 12px 24px 16px; border-top: 1px solid var(--border); }
+    .accordion-footer a { font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .accordion-footer a:hover { color: var(--text); }
+
+    /* --- Skills --- */
+    #skills .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .skills-col h3 { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .skill-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .skill-level { font-size: 0.7rem; letter-spacing: 0.08em; color: var(--muted); }
+    .tools-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tool-tag { font-size: 0.72rem; letter-spacing: 0.08em; padding: 5px 12px; border: 1px solid var(--border); color: var(--muted); }
+
+    /* --- Certifications --- */
+    #certifications { background: var(--surface); }
+    .certs-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .cert-row {
+      background: var(--bg); padding: 20px 24px;
+      display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 20px; align-items: center;
+    }
+    .cert-badge { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    .cert-info { display: grid; gap: 12px; }
+    .cert-entry { display: flex; align-items: center; gap: 14px; }
+    .cert-image {
+      width: 72px; height: 72px; border-radius: 14px;
+      object-fit: cover; background: var(--surface); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cert-info h4 { font-size: 0.95rem; font-weight: 500; margin-bottom: 2px; }
+    .cert-issuer { font-size: 0.78rem; color: var(--muted); }
+    .cert-date { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-align: right; white-space: nowrap; }
+
+    /* --- Footer --- */
+    footer { background: var(--text); color: var(--bg); }
+    .footer-top {
+      max-width: 860px; margin: 0 auto;
+      padding: 64px 32px 52px;
+      display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 48px;
+    }
+    .footer-brand .logo { font-family: var(--serif); font-size: 1.2rem; display: block; margin-bottom: 12px; color: var(--bg); text-decoration: none; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(250,250,249,0.5); max-width: 200px; }
+    .footer-col h4 { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(250,250,249,0.4); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { font-size: 0.88rem; color: rgba(250,250,249,0.65); text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--bg); }
+    .contact-line { display: flex; gap: 10px; align-items: baseline; font-size: 0.88rem; color: rgba(250,250,249,0.65); margin-bottom: 10px; }
+    .contact-line a { color: rgba(250,250,249,0.65); text-decoration: none; transition: color 0.2s; }
+    .contact-line a:hover { color: var(--bg); }
+    .contact-label { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250,250,249,0.3); min-width: 42px; }
+    .footer-bottom { border-top: 1px solid rgba(250,250,249,0.1); padding: 18px 32px; max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; }
+    .footer-bottom p { font-size: 0.72rem; color: rgba(250,250,249,0.3); letter-spacing: 0.06em; }
+
+    /* --- Responsive --- */
+    @media (max-width: 640px) {
+      .container, .top-nav, .section-nav ul, .footer-top, .footer-bottom { padding-left: 20px; padding-right: 20px; }
+      #about .about-grid, #skills .skills-grid, .footer-top { grid-template-columns: 1fr; gap: 36px; }
+
+      .cert-row { grid-template-columns: 1fr; gap: 4px; }
+      .cert-date { text-align: left; }
+      .section-nav a { padding: 12px 10px; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top nav -->
+<nav class="top-nav">
+  <div class="top-nav-inner">
+    <a href="index.html" class="nav-logo">Gabriel Montecillo Tolentino</a>
+  </div>
+</nav>
+
+<!-- Section -->
+<nav class="section-nav" id="sectionNav">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<hr/>
+
+<!-- About me -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Background</h2>
+        <p>I'm a Data Analyst and web developer with <strong>2 years of experience</strong> building interfaces that balance aesthetic clarity with technical precision.</p>
+        <p>My work spans Database systems, complex web applications, and everything in between. Open for any opportunities.</p>
+
+      </div>
+      <div class="about-photo">
+        <img src="images/about-me-photo.png" alt="Gabriel Montecillo Tolentino" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- Projects -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <div class="accordion-left">
+            <span class="accordion-title">My Projects</span>
+          </div>
+          <span class="accordion-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <ul class="accordion-projects">
+            <!-- Add your projects below. Copy a <li> block for each one. -->
+            <!-- Format: Project Name | Tag 1 | Tag 2 | link href -->
+
+            <li><a href="https://69c9febbe174beebdee7a4a2--activity4-tolentino-imagemap.netlify.app/activity4_home_tolentino?classId=a5419ccc-dc77-4e5c-b1c0-fbb823e052c2&assignmentId=645b28bd-4fbb-411f-8511-f8f5a93abf7f&submissionId=e6368dc2-86a9-8296-f4ff-d86a306acf16" class="accordion-project"><span class="proj-name">Image Map</span><span class="proj-tags"><span class="proj-tag">Tag</span><span class="proj-tag">Tag</span></span></a></li>
+            <li><a href="Activity1.html" class="accordion-project"><span class="proj-name">Lyrics</span><span class="proj-tags"><span class="proj-tag">Tag</span><span class="proj-tag">Tag</span></span></a></li>
+            <li><a href="Activity2.html" class="accordion-project"><span class="proj-name">Resume</span><span class="proj-tags"><span class="proj-tag">Tag</span><span class="proj-tag">Tag</span></span></a></li>
+            <li><a href="Activity3.html" class="accordion-project"><span class="proj-name">Instructions</span><span class="proj-tags"><span class="proj-tag">Tag</span><span class="proj-tag">Tag</span></span></a></li>
+            <li><a href="Client Portfolio/index.html" class="accordion-project"><span class="proj-name">Client Portfolio</span><span class="proj-tags"><span class="proj-tag">Portfolio</span><span class="proj-tag">Client</span></span></a></li>
+
+            <!-- <li><a href="" class="accordion-project"><span class="proj-name"></span><span class="proj-tags"><span class="proj-tag">Tag</span><span class="proj-tag">Tag</span></span></a></li> -->
+
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- Skills -->
+<section id="skills">
+  <div class="container">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div>
+        <h3>Core skills</h3>
+        <div class="skill-row"><span>Networking Design</span><span class="skill-level">Advanced</span></div>
+        <div class="skill-row"><span>IT Specialist</span><span class="skill-level">Advanced</span></div>
+        <div class="skill-row"><span>Software Development</span><span class="skill-level">Advanced</span></div>
+        <div class="skill-row"><span>Data Analyst</span><span class="skill-level">Proficient</span></div>
+        <div class="skill-row"><span>Mobile App & Web Developer</span><span class="skill-level">Proficient</span></div>
+      </div>
+
+
+      <div>
+        <h3>Tools & technologies</h3>
+        <div class="tools-list">
+          <span class="tool-tag">Java</span>
+          <span class="tool-tag">HTML</span>
+          <span class="tool-tag">JavaScript</span>
+          <span class="tool-tag">Database</span>
+          <span class="tool-tag">MySQL</span>
+          <span class="tool-tag">CSS</span>
+          <span class="tool-tag">Python</span>
+          <span class="tool-tag">GitHub</span>
+          <span class="tool-tag">Android Studio</span>
+          <span class="tool-tag">Networking</span>
+          <!-- <span class="tool-tag"> </span> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr/>
+
+<!-- Certifications -->
+<section id="certifications">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="certs-list">
+      <div class="cert-row">
+        <div class="cert-badge">Microsoft Office Specialist</div>
+        <div class="cert-info">
+          <div class="cert-entry">
+            <img src="001-MOS-Excel-Expert-060520.png" alt="Microsoft Office Specialist certificate" class="cert-image" />
+            <div>
+              <h4>Microsoft Office Specialist</h4>
+              <div class="cert-issuer">Microsoft</div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-date">Oct 2025</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-badge">HTML and CSS</div>
+        <div class="cert-info">
+          <div class="cert-entry">
+            <img src="IconINF302_wide.png" alt="HTML and CSS certificate" class="cert-image" />
+            <div>
+              <h4>Database Professional</h4>
+              <div class="cert-issuer">Information Technology Specialist</div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-date">May 2026</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-badge">Database</div>
+        <div class="cert-info">
+          <div class="cert-entry">
+            <img src="IconINF302_wide.png" alt="Database certificate" class="cert-image" />
+            <div>
+              <h4>Database</h4>
+              <div class="cert-issuer">MySQL Database</div>
+            </div>
+          </div>
+        </div>
+        <div class="cert-date">Feb 2026</div>
+      </div>
+
+      <!-- Add more certifications down here.-->
+      <!-- <div class="cert-row">
+        <div class="cert-badge">NNG</div>
+        <div class="cert-info"><h4>UX Certification — Interaction Design</h4><div class="cert-issuer">Nielsen Norman Group</div></div>
+        <div class="cert-date">Jun 2022</div>
+      </div> -->
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<footer id="contact">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">Gabriel Montecillo Tolentino
+      </a>
+      <p>Developer building purposeful digital experiences.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <div class="contact-line"><span class="contact-label">Email</span><a href="mailto:gab196106@gmail.com">gab196106@gmail.com</a></div>
+      <div class="contact-line"><span class="contact-label">Phone</span><a href="+639171096701">+63 917 109 6701</a></div>
+      <div class="contact-line"><span class="contact-label">Based</span><span>Angeles City, Pampanga</span></div>
+      <div class="contact-line" style="margin-top:16px;gap:16px;">
+        <a href="https://github.com/FFILLENN">GitHub</a>
+        <a href="https://www.facebook.com/gabriel.tolentino.56/">Facebook</a>
+        <a href="https://www.linkedin.com/in/gabriel-tolentino-3359173b1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Gabriel Tolentino</p>
+  </div>
+</footer>
+
+<script>
+  // Accordion
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const body = trigger.nextElementSibling;
+      const isOpen = trigger.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.accordion-trigger').forEach(t => {
+        t.classList.remove('open');
+        t.setAttribute('aria-expanded', 'false');
+        t.nextElementSibling.classList.remove('open');
+      });
+      // Open clicked if it was closed
+      if (!isOpen) {
+        trigger.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+        body.classList.add('open');
+      }
+    });
+  });
+
+  // Section nav active state on scroll
+  const sections = document.querySelectorAll('section[id], footer[id]');
+  const navLinks  = document.querySelectorAll('.section-nav a');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting)
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
